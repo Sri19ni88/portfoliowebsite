@@ -102,9 +102,9 @@
 
   /* ── SECTION SHELL ── */
   .section{padding:130px 0;position:relative;}
-  .section-head{max-width:720px;margin:0 auto 70px;padding:0 24px;text-align:center;}
+  .section-head{max-width:720px;margin:0 auto 20px;padding:0 24px;text-align:center;}
   .kicker{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);background:var(--warm-lt);border-radius:20px;padding:6px 16px;margin-bottom:18px;}
-  .section-title{font-size:clamp(16px,4vw,30px);font-weight:600;color:var(--navy);line-height:1.2;margin-bottom:16px;}
+  .section-title{font-size:clamp(11px,4vw,20px);font-weight:400;color:var(--navy);line-height:1;margin-bottom:14px;}
   .section-title span{color:var(--accent);}
   .section-sub{font-size:11px;color:var(--muted);line-height:1.7;}
   .on-dark .section-title{color:#fff;} .on-dark .section-sub{color:rgba(255,255,255,.65);}
@@ -265,6 +265,20 @@
   @media (max-width:900px){.cred-grid{grid-template-columns:1fr 1fr;}}
   @media (max-width:560px){.cred-grid{grid-template-columns:1fr;}}
 
+  /* ── BADGE MARQUEE ── */
+  .badge-marquee{max-width:1160px;margin:0 auto 50px;padding:0 40px;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);}
+  .badge-track{display:flex;width:max-content;animation:badgeScroll 28s linear infinite;}
+  .badge-track:hover{animation-play-state:paused;}
+  .badge-set{display:flex;gap:44px;padding-right:44px;}
+  .badge-item{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;width:120px;text-align:center;}
+  .badge-item img{height:104px;width:104px;object-fit:contain;transition:transform .3s ease;}
+  .badge-item span{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.4;}
+  .badge-item:hover img{transform:translateY(-4px) scale(1.05);}
+  @keyframes badgeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.badge-track{animation:none;}}
+  .hero .badge-marquee{margin:0 auto 44px;max-width:560px;padding:0;position:relative;}
+  .hero .badge-item span{color:rgba(255,255,255,.55);}
+
   /* ── CONTACT ── */
   .contact-section{background:linear-gradient(160deg,var(--navy2) 0%,#0d1526 100%);color:#fff;padding:130px 24px;text-align:center;position:relative;overflow:hidden;}
   .contact-section::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,152,64,.15),transparent 70%);top:-200px;left:50%;transform:translateX(-50%);}
@@ -312,7 +326,7 @@
   <div class="hero-eyebrow">AI Strategy · Enterprise Architecture · Applied Systems</div>
   <h1 class="hero-name">Srinivasa Raghavan <em>Alwar</em></h1>
    <div class="section-head on-dark">
-    <span class="kicker">Core Purpose</span>
+    <!-- <span class="kicker">Core Purpose</span> -->
     <h2 class="section-title">To elevate the potential of <span>our social construct</span> via technology.</h2>
   </div>
   
@@ -320,6 +334,29 @@
     <span class="badge">AIActTPro™</span>
     <span class="badge">Claude Certified Architect</span>
     <span class="badge">TOGAF® 9.2</span>
+  </div>
+
+  <div class="badge-marquee">
+    <div class="badge-track">
+      <div class="badge-set">
+        <a class="badge-item" href="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR.html" target="_blank" rel="noopener"><img src="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR_AIActTPro.png" alt="AIActTPro EU AI Act Trained Professional certificate" loading="lazy"><span>AIActTPro™</span></a>
+        <a class="badge-item" href="https://www.credly.com/badges/68ca4fea-2fa0-4b76-b77d-88be959ebc83/" target="_blank" rel="noopener"><img src="https://images.credly.com/size/340x340/images/f2040db3-3904-4240-8966-e87b1510bea0/blob" alt="Claude Certified Architect - Foundations badge" loading="lazy"><span>Claude Certified Architect</span></a>
+        <a class="badge-item" href="https://www.credly.com/badges/8d66c4f7-0697-459d-b4fc-885e54779a12" target="_blank" rel="noopener"><img src="https://images.credly.com/size/340x340/images/5b24bb54-2eb2-4833-bd56-02c94a02092d/badge-togaf-version-9.2.png" alt="TOGAF Standard Version 9.2 badge" loading="lazy"><span>TOGAF® 9.2</span></a>
+        <a class="badge-item" href="https://www.credly.com/badges/5cd65b3a-2b67-4623-857f-8ed07ea6e80e" target="_blank" rel="noopener"><img src="https://images.credly.com/size/340x340/images/4a5f4849-54ae-461f-97ad-cb9c9a04eb63/Adv_Data_Science_Specialization.png" alt="Applied Data Science Specialization badge" loading="lazy"><span>Applied Data Science</span></a>
+        <!-- <a class="badge-item" href="https://www.coursera.org/account/accomplishments/specialization/K6PS0M5QXO7Z" target="_blank" rel="noopener"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z.jpeg" alt="Business Strategy specialization certificate, University of Virginia Darden" loading="lazy"><span>Business Strategy — UVA Darden</span></a> -->
+        <a class="badge-item" href="https://coursera.org/verify/specialization/DF2YV6MQH759" target="_blank" rel="noopener"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759.jpeg" alt="AI For Business specialization certificate, Wharton, University of Pennsylvania" loading="lazy"><span>AI Strategy &amp; Governance — Wharton</span></a>
+        <a class="badge-item" href="https://badges.spglobal.com/f85a01ba-3dce-456d-aae7-371d3a1f61a7" target="_blank" rel="noopener"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/175239209" alt="Mobility Team President's Award 2025 H2 badge" loading="lazy"><span>President's Award H2 2025</span></a>
+      </div>
+      <div class="badge-set" aria-hidden="true">
+        <a class="badge-item" href="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR.html" target="_blank" rel="noopener" tabindex="-1"><img src="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR_AIActTPro.png" alt="" loading="lazy"><span>AIActTPro™</span></a>
+        <a class="badge-item" href="https://www.credly.com/badges/68ca4fea-2fa0-4b76-b77d-88be959ebc83/" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.credly.com/size/340x340/images/f2040db3-3904-4240-8966-e87b1510bea0/blob" alt="" loading="lazy"><span>Claude Certified Architect</span></a>
+        <a class="badge-item" href="https://www.credly.com/badges/8d66c4f7-0697-459d-b4fc-885e54779a12" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.credly.com/size/340x340/images/5b24bb54-2eb2-4833-bd56-02c94a02092d/badge-togaf-version-9.2.png" alt="" loading="lazy"><span>TOGAF® 9.2</span></a>
+        <a class="badge-item" href="https://www.credly.com/badges/5cd65b3a-2b67-4623-857f-8ed07ea6e80e" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.credly.com/size/340x340/images/4a5f4849-54ae-461f-97ad-cb9c9a04eb63/Adv_Data_Science_Specialization.png" alt="" loading="lazy"><span>Applied Data Science</span></a>
+        <a class="badge-item" href="https://www.coursera.org/account/accomplishments/specialization/K6PS0M5QXO7Z" target="_blank" rel="noopener" tabindex="-1"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z.jpeg" alt="" loading="lazy"><span>Business Strategy — UVA Darden</span></a>
+        <a class="badge-item" href="https://coursera.org/verify/specialization/DF2YV6MQH759" target="_blank" rel="noopener" tabindex="-1"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759.jpeg" alt="" loading="lazy"><span>AI Strategy &amp; Governance — Wharton</span></a>
+        <a class="badge-item" href="https://badges.spglobal.com/f85a01ba-3dce-456d-aae7-371d3a1f61a7" target="_blank" rel="noopener" tabindex="-1"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/175239209" alt="" loading="lazy"><span>President's Award H2 2025</span></a>
+      </div>
+    </div>
   </div>
   <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
 </header>
@@ -585,16 +622,18 @@
     <span class="kicker">Credentials</span>
     <h2 class="section-title">Certified, contributing, and grounded.</h2>
   </div>
+
   <div class="cred-grid">
     <div class="cred-card">
       <h4>Certifications</h4>
       <ul>
         <li><b>AIActTPro™</b> — EU AI Act Trained Professional, Cyber Risk GmbH (2026)</li>
-        <li><b>Claude Certified Associate</b> (CCA-F)</li>
-        <li><b>TOGAF® 9.2</b> — The Open Group</li>
+        <li><a href="https://www.credly.com/badges/68ca4fea-2fa0-4b76-b77d-88be959ebc83/" target="_blank" rel="noopener"><b>Claude Certified Architect</b> — Foundations (CCA-F)</a></li>
+        <li><a href="https://www.credly.com/badges/8d66c4f7-0697-459d-b4fc-885e54779a12" target="_blank" rel="noopener"><b>TOGAF® 9.2</b> — The Open Group</a></li>
         <li><b>AI Strategy &amp; Governance</b> — Wharton</li>
         <li><b>Business Strategy</b> — UVA Darden</li>
         <li><b>GenAI with LLMs</b> — DeepLearning.AI</li>
+        <li><a href="https://www.credly.com/badges/5cd65b3a-2b67-4623-857f-8ed07ea6e80e" target="_blank" rel="noopener"><b>Applied Data Science Specialization</b> — Credly</a></li>
       </ul>
     </div>
     <div class="cred-card">
@@ -617,7 +656,7 @@
       <ul>
         <li><b>B.E. Mechanical Engineering</b>, 2004 – 2009</li>
         <li>English (Fluent) · German (Intermediate) · Tamil (Native)</li>
-        <li>17 years living and working in Germany</li>
+        <li>17 years of Experience including 11 years working in Germany</li>
       </ul>
     </div>
   </div>
