@@ -66,7 +66,7 @@
     display:flex;align-items:center;justify-content:space-between;
     padding:18px 40px;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;
   }
-  .nav.scrolled{background:rgba(24,30,42,.88);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.15);padding:12px 40px;}
+  .nav.scrolled{background:rgba(24,30,42,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.15);padding:12px 40px;}
   .nav-logo{font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:#fff;letter-spacing:.02em;}
   .nav-logo span{color:var(--gold);}
   .nav-dots{display:flex;gap:22px;}
@@ -130,8 +130,13 @@
     .scrolly-grid{grid-template-columns:1fr;gap:20px;padding:0 22px;}
     .scrolly-visual{position:relative;top:auto;height:auto;margin-bottom:8px;}
     .visual-frame{max-width:320px;margin:0 auto;}
+    .stat-frame{max-width:420px;aspect-ratio:auto;height:auto;overflow:visible;padding:20px;}
     .scrolly-steps{gap:60px;padding:10px 0 20px;}
     .step{opacity:1;transform:none;}
+  }
+
+  @media (max-width:420px){
+    .stat-grid{grid-template-columns:1fr;}
   }
 
   /* ── WHO AM I — TILE GRID ── */
@@ -267,7 +272,7 @@
 
   /* ── BADGE MARQUEE ── */
   .badge-marquee{max-width:1160px;margin:0 auto 50px;padding:0 40px;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);}
-  .badge-track{display:flex;width:max-content;animation:badgeScroll 28s linear infinite;}
+  .badge-track{display:flex;width:max-content;animation:badgeScroll 55s linear infinite;}
   .badge-track:hover{animation-play-state:paused;}
   .badge-set{display:flex;gap:44px;padding-right:44px;}
   .badge-item{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;width:120px;text-align:center;}
@@ -332,28 +337,30 @@
   
   <div class="hero-badges">
     <span class="badge">AIActTPro™</span>
-    <span class="badge">Claude Certified Architect</span>
+    <span class="badge">Claude Certified AI Architect</span>
     <span class="badge">TOGAF® 9.2</span>
   </div>
 
   <div class="badge-marquee">
     <div class="badge-track">
       <div class="badge-set">
-        <a class="badge-item" href="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR.html" target="_blank" rel="noopener"><img src="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR_AIActTPro.png" alt="AIActTPro EU AI Act Trained Professional certificate" loading="lazy"><span>AIActTPro™</span></a>
+        <a class="badge-item" href="https://coursera.org/verify/specialization/DF2YV6MQH759" target="_blank" rel="noopener"><img src="PennsylvaniaUniv.png" alt="University of Pennsylvania (Wharton) crest — AI Strategy and Governance certificate" loading="lazy"><span>AI Strategy &amp; Governance — Wharton</span></a>
+        <a class="badge-item" style="img{height:124px;width:124px;}" href="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR.html" target="_blank" rel="noopener"><img src="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR_AIActTPro.png" alt="AIActTPro EU AI Act Trained Professional certificate" loading="lazy"><span>AIActTPro™</span></a>
         <a class="badge-item" href="https://www.credly.com/badges/68ca4fea-2fa0-4b76-b77d-88be959ebc83/" target="_blank" rel="noopener"><img src="https://images.credly.com/size/340x340/images/f2040db3-3904-4240-8966-e87b1510bea0/blob" alt="Claude Certified Architect - Foundations badge" loading="lazy"><span>Claude Certified Architect</span></a>
         <a class="badge-item" href="https://www.credly.com/badges/8d66c4f7-0697-459d-b4fc-885e54779a12" target="_blank" rel="noopener"><img src="https://images.credly.com/size/340x340/images/5b24bb54-2eb2-4833-bd56-02c94a02092d/badge-togaf-version-9.2.png" alt="TOGAF Standard Version 9.2 badge" loading="lazy"><span>TOGAF® 9.2</span></a>
         <a class="badge-item" href="https://www.credly.com/badges/5cd65b3a-2b67-4623-857f-8ed07ea6e80e" target="_blank" rel="noopener"><img src="https://images.credly.com/size/340x340/images/4a5f4849-54ae-461f-97ad-cb9c9a04eb63/Adv_Data_Science_Specialization.png" alt="Applied Data Science Specialization badge" loading="lazy"><span>Applied Data Science</span></a>
-        <!-- <a class="badge-item" href="https://www.coursera.org/account/accomplishments/specialization/K6PS0M5QXO7Z" target="_blank" rel="noopener"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z.jpeg" alt="Business Strategy specialization certificate, University of Virginia Darden" loading="lazy"><span>Business Strategy — UVA Darden</span></a> -->
-        <a class="badge-item" href="https://coursera.org/verify/specialization/DF2YV6MQH759" target="_blank" rel="noopener"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759.jpeg" alt="AI For Business specialization certificate, Wharton, University of Pennsylvania" loading="lazy"><span>AI Strategy &amp; Governance — Wharton</span></a>
+        <a class="badge-item" href="https://www.coursera.org/account/accomplishments/specialization/K6PS0M5QXO7Z" target="_blank" rel="noopener"><img src="BusinessStrategySpecialization.png" alt="Business Strategy specialization certificate, University of Virginia Darden" loading="lazy"><span>Business Strategy — UVA Darden</span></a>
+        
         <a class="badge-item" href="https://badges.spglobal.com/f85a01ba-3dce-456d-aae7-371d3a1f61a7" target="_blank" rel="noopener"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/175239209" alt="Mobility Team President's Award 2025 H2 badge" loading="lazy"><span>President's Award H2 2025</span></a>
       </div>
       <div class="badge-set" aria-hidden="true">
+         <a class="badge-item" href="https://coursera.org/verify/specialization/DF2YV6MQH759" target="_blank" rel="noopener" tabindex="-1"><img src="PennsylvaniaUniv.png" alt="" loading="lazy"><span>AI Strategy &amp; Governance — Wharton</span></a>
         <a class="badge-item" href="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR.html" target="_blank" rel="noopener" tabindex="-1"><img src="https://www.cyber-risk-gmbh.com/SRINIVASA_RAGHAVAN_ALWAR_AIActTPro.png" alt="" loading="lazy"><span>AIActTPro™</span></a>
         <a class="badge-item" href="https://www.credly.com/badges/68ca4fea-2fa0-4b76-b77d-88be959ebc83/" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.credly.com/size/340x340/images/f2040db3-3904-4240-8966-e87b1510bea0/blob" alt="" loading="lazy"><span>Claude Certified Architect</span></a>
         <a class="badge-item" href="https://www.credly.com/badges/8d66c4f7-0697-459d-b4fc-885e54779a12" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.credly.com/size/340x340/images/5b24bb54-2eb2-4833-bd56-02c94a02092d/badge-togaf-version-9.2.png" alt="" loading="lazy"><span>TOGAF® 9.2</span></a>
         <a class="badge-item" href="https://www.credly.com/badges/5cd65b3a-2b67-4623-857f-8ed07ea6e80e" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.credly.com/size/340x340/images/4a5f4849-54ae-461f-97ad-cb9c9a04eb63/Adv_Data_Science_Specialization.png" alt="" loading="lazy"><span>Applied Data Science</span></a>
-        <a class="badge-item" href="https://www.coursera.org/account/accomplishments/specialization/K6PS0M5QXO7Z" target="_blank" rel="noopener" tabindex="-1"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z/CERTIFICATE_LANDING_PAGE~K6PS0M5QXO7Z.jpeg" alt="" loading="lazy"><span>Business Strategy — UVA Darden</span></a>
-        <a class="badge-item" href="https://coursera.org/verify/specialization/DF2YV6MQH759" target="_blank" rel="noopener" tabindex="-1"><img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759/CERTIFICATE_LANDING_PAGE~DF2YV6MQH759.jpeg" alt="" loading="lazy"><span>AI Strategy &amp; Governance — Wharton</span></a>
+        <a class="badge-item" href="https://www.coursera.org/account/accomplishments/specialization/K6PS0M5QXO7Z" target="_blank" rel="noopener" tabindex="-1"><img src="BusinessStrategySpecialization.png" alt="" loading="lazy"><span>Business Strategy — UVA Darden</span></a>
+       
         <a class="badge-item" href="https://badges.spglobal.com/f85a01ba-3dce-456d-aae7-371d3a1f61a7" target="_blank" rel="noopener" tabindex="-1"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/175239209" alt="" loading="lazy"><span>President's Award H2 2025</span></a>
       </div>
     </div>
@@ -442,7 +449,7 @@
       <div class="step" data-vstep="1">
         <div class="step-eyebrow">I. Find Value</div>
         <p class="step-text">I find where <b>AI creates value</b> — and prove it by building.</p>
-        <p class="step-detail">From a funded prototype to a 260-user enterprise platform (Nitro), and a customer-facing forecasting product (FAST AI) where the model narrates and a proprietary engine computes.</p>
+        <p class="step-detail">From a funded prototype to an enterprise platform, and a customer-facing forecasting product where the model narrates and a proprietary engine computes.</p>
       </div>
       <div class="step" data-vstep="2">
         <div class="step-eyebrow">II. Make It Safe</div>
@@ -530,7 +537,7 @@
 
   <div class="scrolly-grid">
     <div class="scrolly-visual">
-      <div class="visual-frame" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);box-shadow:none;">
+      <div class="visual-frame stat-frame" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);box-shadow:none;">
         <div class="stat-grid" id="statGrid">
           <div class="stat-card" data-count="17" data-suffix=""><div class="stat-num">0</div><div class="stat-lbl" style="color:rgba(255,255,255,.55)">Years, Enterprise &amp; Applied AI</div></div>
           <div class="stat-card" data-count="260" data-suffix=""><div class="stat-num">0</div><div class="stat-lbl" style="color:rgba(255,255,255,.55)">Nitro users, from 5, in 15 months</div></div>
