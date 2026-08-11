@@ -96,6 +96,18 @@
   .hero-thesis{max-width:720px;font-size:clamp(11px,2vw,15px);color:rgba(255,255,255,.82);line-height:1.7;font-weight:400;margin-bottom:34px;position:relative;}
   .hero-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;margin-bottom:56px;}
   .badge{font-size:10.5px;font-weight:700;letter-spacing:.08em;background:rgba(200,152,64,.12);border:1px solid rgba(200,152,64,.4);color:var(--gold);border-radius:20px;padding:6px 14px;text-transform:uppercase;}
+  .now-strip{display:inline-flex;align-items:center;gap:12px;background:rgba(26,107,114,.16);border:1px solid rgba(95,211,218,.4);border-radius:30px;padding:9px 20px 9px 16px;margin:0 auto 34px;position:relative;max-width:680px;}
+  .now-dot{width:8px;height:8px;border-radius:50%;background:#2fd88a;flex-shrink:0;animation:nowPulse 2.2s infinite;}
+  .now-label{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#5fd3da;white-space:nowrap;}
+  .now-text{font-size:12.5px;color:rgba(255,255,255,.88);line-height:1.5;text-align:left;}
+  .now-text b{color:var(--gold);font-weight:700;}
+  @keyframes nowPulse{0%{box-shadow:0 0 0 0 rgba(47,216,138,.55);}70%{box-shadow:0 0 0 9px rgba(47,216,138,0);}100%{box-shadow:0 0 0 0 rgba(47,216,138,0);}}
+  @media (max-width:600px){.now-strip{flex-direction:column;text-align:center;padding:14px 22px;}.now-text{text-align:center;}}
+  .now-strip-wrap{display:flex;justify-content:center;margin-top:44px;}
+  .now-strip.light{background:var(--teal-lt);border:1px solid rgba(26,107,114,.3);}
+  .now-strip.light .now-label{color:var(--teal);}
+  .now-strip.light .now-text{color:var(--soft);}
+  .now-strip.light .now-text b{color:var(--accent);}
   .scroll-cue{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:2px;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite;}
   .scroll-cue .line{width:1px;height:34px;background:linear-gradient(to bottom,rgba(255,255,255,.6),transparent);}
   @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
@@ -345,6 +357,7 @@
     <!-- <span class="kicker">Core Purpose</span> -->
     <h2 class="section-title">To elevate the potential of <span>our social construct</span> via technology.</h2>
   </div>
+
   
   <div class="hero-badges">
     <span class="badge">AIActTPro™</span>
@@ -414,6 +427,14 @@
       <div class="who-letter">Governance</div>
       <h3 class="who-title">Governance Professional</h3>
       <p class="who-sub">I build the safeguard — EU AI Act certified, a contributor to the Act itself, devising governance frameworks that scale across the enterprise.</p>
+    </div>
+  </div>
+
+  <div class="now-strip-wrap">
+    <div class="now-strip light">
+      <span class="now-dot" aria-hidden="true"></span>
+      <span class="now-label">Now</span>
+      <span class="now-text">Directing these three lenses toward <b>Space Tech</b> — bringing AI-architecture depth and <b>EU AI Act</b> governance experience to autonomous, safety-critical systems.</span>
     </div>
   </div>
 </section>
@@ -560,7 +581,7 @@
     <div class="impact-card">
       <div class="impact-eyebrow">Recognition</div>
       <p class="impact-text">Recognised from the <b style="color:var(--gold);">shop floor to the boardroom</b>.</p>
-      <p class="impact-detail">President's Award (H2 2025) for strategic impact; Above and Beyond Award from Infosys for building the CPQ Center of Excellence; an award from Boeing for early applied-NLP delivery.</p>
+      <p class="impact-detail">President's Award (H2 2025) for strategic impact; Above and Beyond Award from Infosys for building the CPQ Center of Excellence.</p>
     </div>
     <div class="impact-card">
       <div class="impact-eyebrow">Signature Systems</div>
@@ -717,7 +738,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* intro loader — square frame forms around "SRA", then reveals the site */
 function playHeroEntrance(){
-  gsap.from('.hero-eyebrow, .hero-name, .hero-role, .hero-thesis, .hero-badges, .scroll-cue',{
+  gsap.from('.hero-eyebrow, .hero-name, .hero-role, .hero-thesis, .now-strip, .hero-badges, .scroll-cue',{
     opacity:0, y:20, duration:0.9, stagger:0.12, ease:"power2.out"
   });
 }
@@ -961,7 +982,7 @@ gsap.from('.cred-card',{
   opacity:0, y:24, duration:0.6, stagger:0.1, ease:"power2.out",
   scrollTrigger:{trigger:'.cred-grid', start:"top 85%"}
 });
-gsap.from('.hero-eyebrow, .hero-name, .hero-role, .hero-thesis, .hero-badges, .scroll-cue',{
+gsap.from('.hero-eyebrow, .hero-name, .hero-role, .hero-thesis, .now-strip, .hero-badges, .scroll-cue',{
   opacity:0, y:20, duration:0.9, stagger:0.12, ease:"power2.out", delay:0.2
 });
 
